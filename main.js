@@ -22,11 +22,16 @@ if (menuButton && mobileMenu) {
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 }
 
-// Para incluir um corte novo: coloque a foto em public/assets/ e acrescente
-// um item nesta lista com caminho, descrição da imagem e legenda.
-const galleryPhotos = [
+// Para incluir uma mídia nova, coloque o arquivo em public/assets/ e adicione
+// seus dados nesta lista. Reels apontam para a publicação original no Instagram.
+const galleryMedia = [
   { src: 'public/assets/corte-01.webp', alt: 'Corte realizado na Pallace Barbearia', caption: 'Precisão no acabamento' },
   { src: 'public/assets/corte-02.webp', alt: 'Trabalho de barbearia da Pallace', caption: 'Seu estilo, bem cuidado' },
+  { src: 'public/assets/corte-instagram-01.webp', alt: 'Corte degradê feito na Pallace', caption: 'Degradê na régua' },
+  { src: 'public/assets/corte-instagram-02.webp', alt: 'Corte com cabelo cacheado feito na Pallace', caption: 'Textura e precisão' },
+  { src: 'public/assets/corte-instagram-03.webp', alt: 'Corte cacheado com desenho feito na Pallace', caption: 'Acabamento de perto' },
+  { type: 'video', src: 'public/assets/reel-instagram-01.jpg', alt: 'Prévia de vídeo de um corte sendo feito na Pallace', caption: 'Um corte em movimento', href: 'https://www.instagram.com/rennanbarbeiro___/reel/DYIkUdWh1JF/' },
+  { type: 'video', src: 'public/assets/reel-instagram-02.jpg', alt: 'Prévia de vídeo de acabamento de barbearia', caption: 'Precisão no acabamento', href: 'https://www.instagram.com/rennanbarbeiro___/reel/DDhupwSxNiM/' },
 ];
 
 const gallery = document.querySelector('[data-gallery]');
@@ -36,18 +41,30 @@ if (gallery) {
   const counter = gallery.querySelector('.work-gallery__count');
   const previous = gallery.querySelector('[data-gallery-prev]');
   const next = gallery.querySelector('[data-gallery-next]');
-  const cards = galleryPhotos.map((photo, index) => {
-    const figure = document.createElement('figure');
-    figure.className = 'work-photo';
-    figure.setAttribute('aria-label', `Foto ${index + 1} de ${galleryPhotos.length}`);
+  const cards = galleryMedia.map((media, index) => {
+    const isVideo = media.type === 'video';
+    const figure = document.createElement(isVideo ? 'a' : 'figure');
+    figure.className = `work-photo${isVideo ? ' work-photo--video' : ''}`;
+    figure.setAttribute('aria-label', isVideo ? `Assistir: ${media.caption}` : `Foto ${index + 1} de ${galleryMedia.length}`);
+    if (isVideo) {
+      figure.href = media.href;
+      figure.target = '_blank';
+      figure.rel = 'noreferrer';
+    }
     const image = document.createElement('img');
-    image.src = photo.src;
-    image.alt = photo.alt;
+    image.src = media.src;
+    image.alt = media.alt;
     image.loading = index < 2 ? 'eager' : 'lazy';
     image.decoding = 'async';
     const caption = document.createElement('figcaption');
-    caption.innerHTML = `<span>${photo.caption}</span><span>${String(index + 1).padStart(2, '0')} / PALLACE</span>`;
-    figure.append(image, caption);
+    caption.innerHTML = `<span>${media.caption}</span><span>${isVideo ? 'Assistir reel' : `${String(index + 1).padStart(2, '0')} / PALLACE`}</span>`;
+    if (isVideo) {
+      const play = document.createElement('span');
+      play.className = 'work-photo__play';
+      play.setAttribute('aria-hidden', 'true');
+      play.innerHTML = '<svg viewBox="0 0 24 24"><path d="m9 6 10 6-10 6z" /></svg>';
+      figure.append(image, play, caption);
+    } else figure.append(image, caption);
     track.append(figure);
     return figure;
   });
@@ -55,7 +72,7 @@ if (gallery) {
   let activeIndex = 0;
   const setActive = index => {
     activeIndex = Math.max(0, Math.min(cards.length - 1, index));
-    if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')} fotos`;
+    if (counter) counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')} mídias`;
     if (previous) previous.disabled = activeIndex === 0;
     if (next) next.disabled = activeIndex === cards.length - 1;
   };

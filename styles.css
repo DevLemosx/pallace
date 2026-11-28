@@ -89,3 +89,7 @@
 .nav__cta .icon-arrow{margin-left:15px}
 .work-gallery__button .icon-arrow{width:20px;height:20px}
 .button .icon-arrow{width:16px;height:16px}
+.work-photo--video{display:block;color:inherit;text-decoration:none}
+.work-photo__play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(8,8,8,.28);color:#fff;transform:translate(-50%,-50%);transition:background .25s,transform .25s}
+.work-photo__play svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
+.work-photo--video:hover .work-photo__play{background:rgba(8,8,8,.62);transform:translate(-50%,-50%) scale(1.07)}
