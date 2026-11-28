@@ -85,3 +85,7 @@
   .hero__art{clip-path:inset(0 0 32% 0);-webkit-clip-path:inset(0 0 32% 0)}
 }
 @media(min-width:521px){.hero__art{filter:contrast(1.04) brightness(1.2)}}
+.icon-arrow{display:inline-block;width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+.nav__cta .icon-arrow{margin-left:15px}
+.work-gallery__button .icon-arrow{width:20px;height:20px}
+.button .icon-arrow{width:16px;height:16px}
