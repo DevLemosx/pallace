@@ -93,3 +93,14 @@
 .work-photo__play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(8,8,8,.28);color:#fff;transform:translate(-50%,-50%);transition:background .25s,transform .25s}
 .work-photo__play svg{width:22px;height:22px;fill:currentColor;margin-left:3px}
 .work-photo--video:hover .work-photo__play{background:rgba(8,8,8,.62);transform:translate(-50%,-50%) scale(1.07)}
+
+/* Keep the swipe gallery full-width when the browser zoom changes. */
+.work-gallery{display:block;width:100%;min-width:0}
+.work-gallery__viewport{width:100%;min-width:0}
+
+/* Explicit icon colors prevent iOS from blending arrows into their surfaces. */
+.icon-arrow{stroke:var(--white);stroke-width:2.2}
+.button--light .icon-arrow,.nav__cta:hover .icon-arrow{stroke:#090909}
+.nav__cta .icon-arrow,.text-link .icon-arrow,.service__plus,.visit__address .icon-arrow{stroke:var(--white)}
+.work-gallery__button .icon-arrow{stroke:var(--white)}
+.work-gallery__button:hover:not(:disabled) .icon-arrow{stroke:#080808}
